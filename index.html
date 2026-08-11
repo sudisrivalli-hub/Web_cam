@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101015" />
+    <title>Prism — Live Camera</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Prism home"><span class="brand-mark">◉</span>PRISM</a>
+        <div class="live-status"><span></span> LIVE STUDIO</div>
+        <div class="camera-actions">
+          <button class="camera-toggle is-off" id="cameraToggle" type="button" aria-pressed="false">CAMERA ON</button>
+          <button class="icon-button" id="switchCamera" type="button" aria-label="Switch camera" title="Switch camera">⇄</button>
+        </div>
+      </header>
+
+      <section class="studio" aria-label="Camera studio">
+        <div class="camera-stage" id="cameraStage">
+          <video id="webcam" autoplay playsinline muted aria-label="Live camera preview"></video>
+          <div class="lens-overlay" id="lensOverlay" aria-hidden="true"></div>
+          <div class="viewfinder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="stage-shade" aria-hidden="true"></div>
+          <div class="camera-message" id="cameraMessage" role="status">
+            <div class="message-icon">◉</div>
+            <h1>Ready to make a moment?</h1>
+            <p>Allow camera access to begin your live session.</p>
+            <button class="permission-button" id="enableCamera" type="button">Enable camera</button>
+          </div>
+          <div class="filter-label" id="filterLabel" aria-live="polite">MONO <span>01</span></div>
+        </div>
+
+        <aside class="controls-panel">
+          <div class="panel-heading"><p>LOOKS LIBRARY</p><span id="filterCount">01 / 15</span></div>
+          <div class="filter-grid" id="filterGrid" aria-label="Choose a camera filter"></div>
+          <div class="lens-heading"><p>FACE LENSES</p><span id="lensCount">01 / 06</span></div>
+          <div class="lens-grid" id="lensGrid" aria-label="Choose a face lens"></div>
+        </aside>
+      </section>
+
+      <footer class="capture-bar">
+        <div class="capture-tip"><kbd>SPACE</kbd><span>Capture a frame</span></div>
+        <button class="capture-button" id="capture" type="button" aria-label="Capture photo" disabled><span></span></button>
+        <div class="active-look"><span>ACTIVE LOOK</span><strong id="activeLook">Mono</strong></div>
+      </footer>
+    </main>
+
+    <canvas id="captureCanvas" hidden></canvas>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
